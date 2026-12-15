@@ -1,0 +1,94 @@
+<%- include('partials/admin-head', { pageTitle: 'Security & Audit Log | Clinic Admin' }) %>
+<%- include('partials/admin-sidebar') %>
+
+<div class="adm-topbar">
+  <h1>Security, Password, 2FA &amp; Audit Log</h1>
+</div>
+
+<div class="adm-grid-2">
+  <section class="adm-card">
+    <h2 style="margin-top:0">Change Admin Password</h2>
+    <p style="color:var(--adm-muted);font-size:0.86rem">
+      Minimum 12 characters with uppercase, lowercase, digit, and special symbol.
+    </p>
+    <form action="<%= adminPath %>/security/password" method="POST" autocomplete="off">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="adm-form-group">
+        <label for="current_password">Current Password *</label>
+        <input type="password" id="current_password" name="current_password" class="adm-input" required>
+      </div>
+      <div class="adm-form-group">
+        <label for="new_password">New Strong Password *</label>
+        <input type="password" id="new_password" name="new_password" class="adm-input" required minlength="12">
+      </div>
+      <div class="adm-form-group">
+        <label for="confirm_password">Confirm New Password *</label>
+        <input type="password" id="confirm_password" name="confirm_password" class="adm-input" required minlength="12">
+      </div>
+      <button type="submit" class="adm-btn adm-btn-primary">Update Password</button>
+    </form>
+  </section>
+
+  <section class="adm-card">
+    <h2 style="margin-top:0">Two-Factor Authentication (TOTP)</h2>
+    <p style="font-size:0.9rem">
+      Status:
+      <span class="badge <%= admin.totp_enabled ? 'badge-approved' : 'badge-pending' %>">
+        <%= admin.totp_enabled ? 'Enabled' : 'Disabled' %>
+      </span>
+    </p>
+    <p style="color:var(--adm-muted);font-size:0.86rem">
+      Last login: <strong><%= admin.last_login_at || 'Current session' %></strong>
+      <% if (admin.last_login_ip) { %> (<%= admin.last_login_ip %>)<% } %>
+    </p>
+
+    <% if (!admin.totp_enabled) { %>
+      <p style="font-size:0.88rem">Scan this QR code with Google Authenticator or enter secret <code><%= setupSecret %></code>:</p>
+      <% if (setupQrDataUrl) { %>
+      <img src="<%= setupQrDataUrl %>" alt="TOTP 2FA QR Code" class="qr-box">
+      <% } %>
+      <form action="<%= adminPath %>/security/2fa/enable" method="POST" style="margin-top:0.85rem">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="adm-form-group">
+          <label for="totp_enable_code">Enter 6-digit verification code</label>
+          <input type="text" id="totp_enable_code" name="totp_code" class="adm-input" inputmode="numeric" pattern="\d{6}" maxlength="6" required>
+        </div>
+        <button type="submit" class="adm-btn adm-btn-primary">Enable 2FA</button>
+      </form>
+    <% } else { %>
+      <form action="<%= adminPath %>/security/2fa/disable" method="POST" data-confirm="Disable Two-Factor Authentication?">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="adm-form-group">
+          <label for="disable_pw">Confirm Current Password to Disable 2FA</label>
+          <input type="password" id="disable_pw" name="current_password" class="adm-input" required>
+        </div>
+        <button type="submit" class="adm-btn adm-btn-danger">Disable 2FA</button>
+      </form>
+    <% } %>
+  </section>
+</div>
+
+<section class="adm-card">
+  <h2 style="margin-top:0">Login History &amp; Admin Audit Log (Latest 100)</h2>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead>
+        <tr><th>Timestamp (UTC)</th><th>Admin</th><th>Action</th><th>Entity</th><th>Details</th><th>IP</th></tr>
+      </thead>
+      <tbody>
+        <% auditLogs.forEach(function(log) { %>
+        <tr>
+          <td><%= log.created_at %></td>
+          <td><%= log.admin_username %></td>
+          <td><strong><%= log.action %></strong></td>
+          <td><%= log.entity_type %><% if (log.entity_id) { %> #<%= log.entity_id %><% } %></td>
+          <td><%= log.details %></td>
+          <td><%= log.ip_address %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('partials/admin-footer') %>

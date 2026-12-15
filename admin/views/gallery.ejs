@@ -1,0 +1,74 @@
+<%- include('partials/admin-head', { pageTitle: 'Gallery | Clinic Admin' }) %>
+<%- include('partials/admin-sidebar') %>
+
+<div class="adm-topbar">
+  <h1>Clinic &amp; Certificate Gallery</h1>
+</div>
+
+<section class="adm-card">
+  <h2 style="margin-top:0">Upload Image</h2>
+  <p style="color:var(--adm-muted);font-size:0.88rem">
+    Allowed formats: JPG, PNG, WEBP only (max 2 MB). Binary file signature is verified server-side and filenames are randomized.
+  </p>
+  <form action="<%= adminPath %>/gallery/upload" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="gal_title">Title *</label>
+        <input type="text" id="gal_title" name="title" class="adm-input" required maxlength="100">
+      </div>
+      <div class="adm-form-group">
+        <label for="gal_cat">Category *</label>
+        <select id="gal_cat" name="category" class="adm-input" required>
+          <option value="clinic">Clinic</option>
+          <option value="certificate">Certificate</option>
+          <option value="equipment">Equipment</option>
+        </select>
+      </div>
+    </div>
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="gal_alt">Alt Text (accessibility) *</label>
+        <input type="text" id="gal_alt" name="alt_text" class="adm-input" required maxlength="150">
+      </div>
+      <div class="adm-form-group">
+        <label for="gal_sort">Sort Order</label>
+        <input type="number" id="gal_sort" name="sort_order" class="adm-input" value="0" min="0" max="999">
+      </div>
+    </div>
+    <div class="adm-form-group">
+      <label for="gal_image">Image File *</label>
+      <input type="file" id="gal_image" name="image" accept="image/jpeg,image/png,image/webp" class="adm-input" required>
+    </div>
+    <button type="submit" class="adm-btn adm-btn-primary">Upload to Gallery</button>
+  </form>
+</section>
+
+<section class="adm-card">
+  <h2 style="margin-top:0">Uploaded &amp; Demo Gallery Items</h2>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead>
+        <tr><th>Preview</th><th>Title</th><th>Category</th><th>Alt Text</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <% images.forEach(function(img) { %>
+        <tr>
+          <td><img src="<%= img.image_path %>" alt="<%= img.alt_text %>" class="thumb-sm"></td>
+          <td><strong><%= img.title %></strong></td>
+          <td><span class="badge badge-completed"><%= img.category %></span></td>
+          <td><%= img.alt_text %></td>
+          <td>
+            <form action="<%= adminPath %>/gallery/<%= img.id %>/delete" method="POST" data-confirm="Remove this image?">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="adm-btn adm-btn-danger adm-btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('partials/admin-footer') %>

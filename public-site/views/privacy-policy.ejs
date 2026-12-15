@@ -1,0 +1,33 @@
+<%- include('partials/head', { pageTitle: 'Privacy Policy | ' + settings.clinic_name }) %>
+<%- include('partials/header') %>
+
+<main class="container section">
+  <article class="card">
+    <span class="section-eyebrow">Data Protection &amp; DPDP Act Notice</span>
+    <h1>Privacy Policy</h1>
+    <p>
+      <strong><%= settings.clinic_name %></strong> respects your privacy and follows data-minimization principles aligned with India's Digital Personal Data Protection (DPDP) Act.
+    </p>
+    <h2>1. Information We Collect</h2>
+    <p>
+      When you submit an appointment request or contact message, we collect only the minimum information required to coordinate your visit:
+      your name, phone number, optional email, preferred appointment slot, and a brief reason for your visit. We do <strong>not</strong> collect or store detailed medical histories on this website.
+    </p>
+    <h2>2. Purpose &amp; WhatsApp Redirect</h2>
+    <p>
+      Your appointment request is stored securely in our clinic database and used to pre-fill a WhatsApp message to our clinic desk so our staff can confirm your slot.
+    </p>
+    <h2>3. Data Retention &amp; Rights</h2>
+    <p>
+      You may request correction or deletion of your inquiry details at any time by contacting the clinic at
+      <% if (settings.email) { %><a href="mailto:<%= settings.email %>"><%= settings.email %></a><% } else { %>our clinic phone number<% } %>.
+    </p>
+    <% if (settings.privacy_policy_extra) { %>
+    <h2>4. Additional Clinic Notice</h2>
+    <p><%= settings.privacy_policy_extra %></p>
+    <% } %>
+    <p><a href="/" class="btn btn-outline btn-sm">Return Home</a></p>
+  </article>
+</main>
+
+<%- include('partials/footer') %>

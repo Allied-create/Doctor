@@ -1,0 +1,30 @@
+<%- include('partials/head', { pageTitle: 'Appointment Request Saved | ' + settings.clinic_name }) %>
+<%- include('partials/header') %>
+
+<main class="container">
+  <section class="card thankyou-wrap">
+    <span class="section-eyebrow">Appointment Reference #<%= receipt.id %></span>
+    <h1>Your request is saved. Please press Send in WhatsApp to confirm.</h1>
+    <p>
+      Thank you, <strong><%= receipt.patientName %></strong>. We have recorded your preferred slot
+      (<strong><%= receipt.preferredDatetime %></strong>) in our clinic system so your request is never lost.
+    </p>
+    <p id="wa-countdown" class="testimonial-tag" aria-live="polite">Opening WhatsApp in 3s...</p>
+
+    <div class="hero-cta">
+      <a
+        id="wa-redirect-btn"
+        href="<%= receipt.whatsappUrl %>"
+        data-auto-redirect="true"
+        class="btn btn-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open WhatsApp &amp; Press Send
+      </a>
+      <a href="/" class="btn btn-outline">Back to Clinic Home</a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

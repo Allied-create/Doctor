@@ -1,0 +1,63 @@
+<%- include('partials/admin-head', { pageTitle: 'FAQs | Clinic Admin' }) %>
+<%- include('partials/admin-sidebar') %>
+
+<div class="adm-topbar">
+  <h1>Manage FAQs</h1>
+</div>
+
+<section class="adm-card">
+  <h2 style="margin-top:0">Add FAQ</h2>
+  <form action="<%= adminPath %>/faqs/create" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="faq_q">Question *</label>
+        <input type="text" id="faq_q" name="question" class="adm-input" required maxlength="200">
+      </div>
+      <div class="adm-form-group">
+        <label for="faq_sort">Sort Order</label>
+        <input type="number" id="faq_sort" name="sort_order" class="adm-input" value="0" min="0" max="999">
+      </div>
+    </div>
+    <div class="adm-form-group">
+      <label for="faq_a">Answer *</label>
+      <textarea id="faq_a" name="answer" class="adm-input" rows="3" required maxlength="1000"></textarea>
+    </div>
+    <button type="submit" class="adm-btn adm-btn-primary">Add FAQ</button>
+  </form>
+</section>
+
+<section class="adm-card">
+  <h2 style="margin-top:0">Existing FAQs</h2>
+  <% faqs.forEach(function(f) { %>
+  <div class="adm-card" style="background:#f8fafc">
+    <form action="<%= adminPath %>/faqs/<%= f.id %>/update" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="adm-grid-2">
+        <div class="adm-form-group">
+          <label>Question</label>
+          <input type="text" name="question" class="adm-input" value="<%= f.question %>" required maxlength="200">
+        </div>
+        <div class="adm-form-group">
+          <label>Sort &amp; Active</label>
+          <div class="inline-actions">
+            <input type="number" name="sort_order" class="adm-input" style="max-width:100px" value="<%= f.sort_order %>" min="0" max="999">
+            <label style="margin:0"><input type="checkbox" name="is_active" value="1" <%= f.is_active ? 'checked' : '' %>> Active</label>
+          </div>
+        </div>
+      </div>
+      <div class="adm-form-group">
+        <label>Answer</label>
+        <textarea name="answer" class="adm-input" rows="2" required maxlength="1000"><%= f.answer %></textarea>
+      </div>
+      <button type="submit" class="adm-btn adm-btn-primary adm-btn-sm">Save FAQ</button>
+    </form>
+    <form action="<%= adminPath %>/faqs/<%= f.id %>/delete" method="POST" data-confirm="Delete this FAQ?" style="margin-top:0.5rem">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit" class="adm-btn adm-btn-danger adm-btn-sm">Delete FAQ</button>
+    </form>
+  </div>
+  <% }) %>
+</section>
+
+<%- include('partials/admin-footer') %>

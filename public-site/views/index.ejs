@@ -1,0 +1,457 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main>
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="status-pill <%= openStatus.isOpen ? 'is-open' : 'is-closed' %>">
+          <span class="status-dot" aria-hidden="true"></span>
+          <%= openStatus.label %> &bull; <%= openStatus.detail %>
+        </span>
+        <h1><%= doctor.name %></h1>
+        <p class="hero-spec"><%= doctor.specialization %></p>
+        <p class="hero-tagline"><%= doctor.tagline %></p>
+        <div class="hero-cta">
+          <a
+            href="<%= genericWhatsappUrl %>"
+            class="btn btn-whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book Appointment on WhatsApp
+          </a>
+          <a href="#book-appointment" class="btn btn-outline">
+            Request Slot Online
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <% if (doctor.photo_path) { %>
+        <img
+          src="<%= doctor.photo_path %>"
+          alt="<%= doctor.name %> - <%= doctor.specialization %>"
+          width="400"
+          height="460"
+          decoding="async"
+        >
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <% if (flashSuccess) { %>
+  <div class="container" style="margin-top:1.5rem">
+    <div class="alert alert-success" role="status"><%= flashSuccess %></div>
+  </div>
+  <% } %>
+
+  <!-- 2. ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">About the Doctor</span>
+        <h2><%= doctor.name %></h2>
+        <p><%= doctor.qualifications %></p>
+      </div>
+
+      <div class="card">
+        <p><%= doctor.bio %></p>
+        <div class="about-facts">
+          <div class="fact-box">
+            <span class="fact-label">Specialization</span>
+            <span class="fact-val"><%= doctor.specialization %></span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-label">Experience</span>
+            <span class="fact-val"><%= doctor.experience_years %>+ Years</span>
+          </div>
+          <div class="fact-box">
+            <span class="fact-label">Medical Registration</span>
+            <span class="fact-val"><%= doctor.registration_no %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES -->
+  <section id="services" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Treatments &amp; Care</span>
+        <h2>Clinical Services</h2>
+        <p>Evidence-based procedures with transparent communication and strict sterilization.</p>
+      </div>
+
+      <div class="grid-3">
+        <% services.forEach(function(service) { %>
+        <article class="card service-card">
+          <div class="service-icon"><%- service.iconSvg %></div>
+          <h3><%= service.title %></h3>
+          <p><%= service.description %></p>
+          <% if (service.fee) { %>
+          <span class="service-fee">Est. Fee: <%= service.fee %></span>
+          <% } %>
+        </article>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 & 5. TIMINGS + APPOINTMENT FORM -->
+  <section id="timings" class="section">
+    <div class="container grid-2">
+      <div>
+        <div class="section-head">
+          <span class="section-eyebrow">Clinic Hours</span>
+          <h2>Weekly Schedule</h2>
+          <p>
+            Current status:
+            <strong><%= openStatus.label %></strong> (<%= openStatus.detail %>)
+          </p>
+        </div>
+
+        <table class="timings-table" aria-label="Clinic Weekly Timings">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Morning</th>
+              <th>Evening</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% timings.forEach(function(t) { %>
+            <tr class="<%= Number(t.day_of_week) === openStatus.todayDayOfWeek ? 'is-today' : '' %>">
+              <td>
+                <%= t.day_name %>
+                <% if (t.note) { %>
+                <br><small><%= t.note %></small>
+                <% } %>
+              </td>
+              <% if (t.is_closed) { %>
+              <td colspan="2">Closed</td>
+              <% } else { %>
+              <td><%= t.morning_open && t.morning_close ? t.morning_open + ' - ' + t.morning_close : '—' %></td>
+              <td><%= t.evening_open && t.evening_close ? t.evening_open + ' - ' + t.evening_close : '—' %></td>
+              <% } %>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="book-appointment" class="card">
+        <div class="section-head">
+          <span class="section-eyebrow">Fast Booking</span>
+          <h2>Request an Appointment</h2>
+          <p>Your slot request is saved securely and opens a pre-filled WhatsApp confirmation message.</p>
+        </div>
+
+        <form action="/appointments" method="POST" novalidate>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="appt-website">Leave blank</label>
+            <input type="text" id="appt-website" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="patient_name">Patient Name *</label>
+            <input
+              type="text"
+              id="patient_name"
+              name="patient_name"
+              class="form-control"
+              required
+              minlength="2"
+              maxlength="80"
+              placeholder="e.g. Priya Mehta"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="appt_phone">Phone / WhatsApp Number *</label>
+            <input
+              type="tel"
+              id="appt_phone"
+              name="phone"
+              class="form-control"
+              required
+              minlength="8"
+              maxlength="20"
+              placeholder="e.g. +91 98765 43210"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="preferred_datetime">Preferred Date &amp; Time *</label>
+            <input
+              type="text"
+              id="preferred_datetime"
+              name="preferred_datetime"
+              class="form-control"
+              required
+              maxlength="60"
+              placeholder="e.g. Tomorrow, 6:00 PM"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="reason">Brief Reason for Visit * (max 200 chars; avoid sensitive medical history)</label>
+            <textarea
+              id="reason"
+              name="reason"
+              class="form-control"
+              rows="3"
+              required
+              maxlength="200"
+              placeholder="e.g. Routine dental checkup / toothache"
+            ></textarea>
+          </div>
+
+          <% if (captchaConfig.enabled && captchaConfig.provider === 'recaptcha') { %>
+          <div class="g-recaptcha" data-sitekey="<%= captchaConfig.siteKey %>"></div>
+          <% } else if (captchaConfig.enabled && captchaConfig.provider === 'hcaptcha') { %>
+          <div class="h-captcha" data-sitekey="<%= captchaConfig.siteKey %>"></div>
+          <% } %>
+
+          <label class="consent-row">
+            <input type="checkbox" name="consent_given" value="yes" required>
+            <span>
+              I consent to <%= settings.clinic_name %> storing my contact details solely to coordinate this appointment in accordance with the
+              <a href="/privacy-policy">Privacy Policy</a> (DPDP Act).
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-primary">Save &amp; Continue to WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PATIENT TESTIMONIALS -->
+  <section id="testimonials" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Patient Voices</span>
+        <h2>Verified Testimonials</h2>
+        <p>Only moderated, clinic-approved patient reviews are displayed here.</p>
+      </div>
+
+      <% if (testimonials.length) { %>
+      <div class="grid-3">
+        <% testimonials.forEach(function(item) { %>
+        <article class="card">
+          <div class="stars" aria-label="<%= item.rating %> out of 5 stars">
+            <%= '★'.repeat(item.rating) %><%= '☆'.repeat(5 - item.rating) %>
+          </div>
+          <p class="testimonial-quote">&ldquo;<%= item.content %>&rdquo;</p>
+          <div class="testimonial-author"><%= item.patient_name %></div>
+          <% if (item.treatment_tag) { %>
+          <div class="testimonial-tag"><%= item.treatment_tag %></div>
+          <% } %>
+        </article>
+        <% }) %>
+      </div>
+      <% } else { %>
+      <p>No published testimonials yet.</p>
+      <% } %>
+
+      <div class="card" style="margin-top:2rem">
+        <h3>Share Your Clinic Experience</h3>
+        <p>Your feedback is reviewed by our clinic team before publishing.</p>
+        <form action="/testimonials" method="POST" novalidate>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="honeypot-field" aria-hidden="true">
+            <input type="text" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="rev_name">Your Name *</label>
+              <input type="text" id="rev_name" name="patient_name" class="form-control" required maxlength="60">
+            </div>
+            <div class="form-group">
+              <label for="rev_tag">Treatment (optional)</label>
+              <input type="text" id="rev_tag" name="treatment_tag" class="form-control" maxlength="60" placeholder="e.g. Consultation">
+            </div>
+            <div class="form-group">
+              <label for="rev_rating">Rating *</label>
+              <select id="rev_rating" name="rating" class="form-control" required>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="rev_content">Your Review * (10-400 characters)</label>
+            <textarea id="rev_content" name="content" class="form-control" rows="2" required minlength="10" maxlength="400"></textarea>
+          </div>
+          <label class="consent-row">
+            <input type="checkbox" name="consent_given" value="yes" required>
+            <span>I agree to have my first name and feedback published after moderation (<a href="/privacy-policy">Privacy Policy</a>).</span>
+          </label>
+          <button type="submit" class="btn btn-outline btn-sm">Submit Review for Approval</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. GALLERY -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Inside the Clinic</span>
+        <h2>Facility &amp; Credentials Gallery</h2>
+        <p>Explore our treatment rooms, sterilization setup, and professional certifications.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter gallery by category">
+        <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="clinic">Clinic</button>
+        <button type="button" class="filter-btn" data-filter="certificate">Certificates</button>
+        <button type="button" class="filter-btn" data-filter="equipment">Equipment</button>
+      </div>
+
+      <div class="grid-3">
+        <% gallery.forEach(function(img) { %>
+        <figure class="card gallery-card" data-category="<%= img.category %>">
+          <img
+            src="<%= img.image_path %>"
+            alt="<%= img.alt_text %>"
+            loading="lazy"
+            decoding="async"
+            width="640"
+            height="420"
+          >
+          <figcaption class="gallery-caption">
+            <strong><%= img.title %></strong>
+            <span class="service-fee"><%= img.category %></span>
+          </figcaption>
+        </figure>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section id="faq" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-eyebrow">Patient Guide</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <% faqs.forEach(function(item) { %>
+        <details class="faq-item">
+          <summary><%= item.question %></summary>
+          <p><%= item.answer %></p>
+        </details>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CONTACT -->
+  <section id="contact" class="section">
+    <div class="container grid-2">
+      <div>
+        <div class="section-head">
+          <span class="section-eyebrow">Visit or Reach Out</span>
+          <h2>Clinic Location &amp; Contact</h2>
+        </div>
+
+        <div class="card">
+          <p><strong><%= settings.clinic_name %></strong></p>
+          <p>
+            <%= settings.address %><br>
+            <%= settings.city %>, <%= settings.state %> <%= settings.postal_code %>
+          </p>
+          <% if (settings.phone) { %>
+          <p>Phone: <a href="tel:<%= settings.phone.replace(/\s+/g, '') %>"><%= settings.phone %></a></p>
+          <% } %>
+          <% if (settings.email) { %>
+          <p>Email: <a href="mailto:<%= settings.email %>"><%= settings.email %></a></p>
+          <% } %>
+          <p>
+            <a
+              href="<%= genericWhatsappUrl %>"
+              class="btn btn-whatsapp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Book Appointment on WhatsApp
+            </a>
+          </p>
+
+          <% if (settings.map_embed_url) { %>
+          <iframe
+            class="map-frame"
+            title="Clinic Location Map"
+            src="<%= settings.map_embed_url %>"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <span class="section-eyebrow">Send a Message</span>
+          <h2>General Inquiry</h2>
+          <p>Have a question about timings or directions? Write to our clinic desk.</p>
+        </div>
+
+        <form action="/contact" method="POST" novalidate>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <div class="honeypot-field" aria-hidden="true">
+            <input type="text" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="contact_name">Your Name *</label>
+            <input type="text" id="contact_name" name="sender_name" class="form-control" required maxlength="80">
+          </div>
+
+          <div class="form-group">
+            <label for="contact_phone">Phone Number *</label>
+            <input type="tel" id="contact_phone" name="phone" class="form-control" required maxlength="20">
+          </div>
+
+          <div class="form-group">
+            <label for="contact_email">Email (optional)</label>
+            <input type="email" id="contact_email" name="email" class="form-control" maxlength="120">
+          </div>
+
+          <div class="form-group">
+            <label for="contact_message">Message *</label>
+            <textarea id="contact_message" name="message" class="form-control" rows="4" required maxlength="500"></textarea>
+          </div>
+
+          <% if (captchaConfig.enabled && captchaConfig.provider === 'recaptcha') { %>
+          <div class="g-recaptcha" data-sitekey="<%= captchaConfig.siteKey %>"></div>
+          <% } else if (captchaConfig.enabled && captchaConfig.provider === 'hcaptcha') { %>
+          <div class="h-captcha" data-sitekey="<%= captchaConfig.siteKey %>"></div>
+          <% } %>
+
+          <label class="consent-row">
+            <input type="checkbox" name="consent_given" value="yes" required>
+            <span>
+              I consent to my contact inquiry being processed per the <a href="/privacy-policy">Privacy Policy</a>.
+            </span>
+          </label>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

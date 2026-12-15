@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="brand">
+      <span class="brand-name"><%= settings.clinic_name %></span>
+      <span class="brand-sub"><%= doctor.name %> &bull; <%= doctor.specialization %></span>
+    </a>
+
+    <nav id="main-nav" class="main-nav" aria-label="Primary Navigation">
+      <a href="/#about">About</a>
+      <a href="/#services">Services</a>
+      <a href="/#timings">Timings</a>
+      <a href="/#book-appointment">Book</a>
+      <a href="/#testimonials">Reviews</a>
+      <a href="/#gallery">Gallery</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false">Dark Mode</button>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    </div>
+  </div>
+</header>

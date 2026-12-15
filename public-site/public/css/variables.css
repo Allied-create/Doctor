@@ -1,0 +1,65 @@
+/* ============================================================================
+ * Theme Variables (Light & Dark Mode)
+ * Customize all brand colors, typography, radii, and shadows in this single file.
+ * Note: --color-primary and --color-accent are overridden by /theme.css from DB.
+ * ============================================================================ */
+
+:root {
+  /* Brand Colors (fallback defaults; live values come from Admin -> Site Settings) */
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-accent: #0284c7;
+  --color-whatsapp: #16a34a;
+  --color-whatsapp-hover: #15803d;
+
+  /* Light Theme Surfaces & Text */
+  --bg-body: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f1f5f9;
+  --bg-hero: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-inverse: #ffffff;
+  --border-color: #e2e8f0;
+
+  /* Status Colors */
+  --status-open-bg: #dcfce7;
+  --status-open-text: #166534;
+  --status-closed-bg: #fee2e2;
+  --status-closed-text: #991b1b;
+  --badge-bg: #ccfbf1;
+  --badge-text: #0f766e;
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Layout & Elevation */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  --container-max: 1160px;
+}
+
+[data-theme="dark"] {
+  --bg-body: #0b1120;
+  --bg-surface: #111827;
+  --bg-surface-alt: #1e293b;
+  --bg-hero: linear-gradient(135deg, #042f2e 0%, #0c4a6e 100%);
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+  --border-color: #263449;
+
+  --status-open-bg: #14532d;
+  --status-open-text: #bbf7d0;
+  --status-closed-bg: #7f1d1d;
+  --status-closed-text: #fecaca;
+  --badge-bg: #134e4a;
+  --badge-text: #99f6e4;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 30px -5px rgba(0, 0, 0, 0.45);
+}

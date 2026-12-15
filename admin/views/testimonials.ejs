@@ -1,0 +1,51 @@
+<%- include('partials/admin-head', { pageTitle: 'Testimonials | Clinic Admin' }) %>
+<%- include('partials/admin-sidebar') %>
+
+<div class="adm-topbar">
+  <h1>Patient Testimonials Moderation</h1>
+</div>
+
+<section class="adm-card">
+  <p style="color:var(--adm-muted);font-size:0.9rem">
+    Only testimonials marked <strong>approved</strong> are displayed on the public clinic website.
+  </p>
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead>
+        <tr><th>Patient</th><th>Treatment</th><th>Rating</th><th>Review</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <% testimonials.forEach(function(t) { %>
+        <tr>
+          <td><strong><%= t.patient_name %></strong><br><small><%= t.created_at %></small></td>
+          <td><%= t.treatment_tag || '—' %></td>
+          <td><%= t.rating %> / 5</td>
+          <td><%= t.content %></td>
+          <td><span class="badge badge-<%= t.status %>"><%= t.status %></span></td>
+          <td class="inline-actions">
+            <form action="<%= adminPath %>/testimonials/<%= t.id %>/moderate" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="status" value="approved">
+              <button type="submit" class="adm-btn adm-btn-primary adm-btn-sm">Approve</button>
+            </form>
+            <form action="<%= adminPath %>/testimonials/<%= t.id %>/moderate" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <input type="hidden" name="status" value="rejected">
+              <button type="submit" class="adm-btn adm-btn-outline adm-btn-sm">Reject</button>
+            </form>
+            <form action="<%= adminPath %>/testimonials/<%= t.id %>/delete" method="POST" data-confirm="Delete testimonial?">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="adm-btn adm-btn-danger adm-btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+        <% if (!testimonials.length) { %>
+        <tr><td colspan="6">No testimonials yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('partials/admin-footer') %>

@@ -1,0 +1,33 @@
+<div class="adm-layout">
+  <aside class="adm-sidebar">
+    <div class="adm-brand">
+      Clinic Admin
+      <small>Signed in as <strong><%= adminUser.username %></strong></small>
+    </div>
+
+    <a href="<%= adminPath %>/" class="adm-nav-link <%= activeNav === 'dashboard' ? 'is-active' : '' %>">Dashboard</a>
+    <a href="<%= adminPath %>/appointments" class="adm-nav-link <%= activeNav === 'appointments' ? 'is-active' : '' %>">Appointments</a>
+    <a href="<%= adminPath %>/messages" class="adm-nav-link <%= activeNav === 'messages' ? 'is-active' : '' %>">Messages</a>
+    <a href="<%= adminPath %>/profile" class="adm-nav-link <%= activeNav === 'profile' ? 'is-active' : '' %>">Doctor Profile</a>
+    <a href="<%= adminPath %>/services" class="adm-nav-link <%= activeNav === 'services' ? 'is-active' : '' %>">Services</a>
+    <a href="<%= adminPath %>/timings" class="adm-nav-link <%= activeNav === 'timings' ? 'is-active' : '' %>">Clinic Timings</a>
+    <a href="<%= adminPath %>/testimonials" class="adm-nav-link <%= activeNav === 'testimonials' ? 'is-active' : '' %>">Testimonials</a>
+    <a href="<%= adminPath %>/gallery" class="adm-nav-link <%= activeNav === 'gallery' ? 'is-active' : '' %>">Gallery</a>
+    <a href="<%= adminPath %>/faqs" class="adm-nav-link <%= activeNav === 'faqs' ? 'is-active' : '' %>">FAQs</a>
+    <a href="<%= adminPath %>/settings" class="adm-nav-link <%= activeNav === 'settings' ? 'is-active' : '' %>">Site Settings</a>
+    <a href="<%= adminPath %>/security" class="adm-nav-link <%= activeNav === 'security' ? 'is-active' : '' %>">Security &amp; Audit Log</a>
+    <a href="/" class="adm-nav-link" target="_blank" rel="noopener noreferrer">View Public Site &nearr;</a>
+
+    <form action="<%= adminPath %>/logout" method="POST" class="adm-logout-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit" class="adm-btn adm-btn-danger" style="width:100%">Log Out</button>
+    </form>
+  </aside>
+
+  <main class="adm-main">
+    <% if (typeof flashOk !== 'undefined' && flashOk) { %>
+    <div class="adm-alert adm-alert-ok" role="status"><%= flashOk %></div>
+    <% } %>
+    <% if (typeof flashErr !== 'undefined' && flashErr) { %>
+    <div class="adm-alert adm-alert-err" role="alert"><%= flashErr %></div>
+    <% } %>

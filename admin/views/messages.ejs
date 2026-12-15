@@ -1,0 +1,44 @@
+<%- include('partials/admin-head', { pageTitle: 'Messages | Clinic Admin' }) %>
+<%- include('partials/admin-sidebar') %>
+
+<div class="adm-topbar">
+  <h1>Contact Messages</h1>
+</div>
+
+<section class="adm-card">
+  <div class="adm-table-wrap">
+    <table class="adm-table">
+      <thead>
+        <tr><th>Date</th><th>Sender</th><th>Contact</th><th>Message</th><th>Status</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <% messages.forEach(function(m) { %>
+        <tr>
+          <td><%= m.created_at %></td>
+          <td><strong><%= m.sender_name %></strong></td>
+          <td><%= m.phone %><% if (m.email) { %><br><small><%= m.email %></small><% } %></td>
+          <td><%= m.message %></td>
+          <td><span class="badge <%= m.is_read ? 'badge-completed' : 'badge-new' %>"><%= m.is_read ? 'Read' : 'Unread' %></span></td>
+          <td class="inline-actions">
+            <form action="<%= adminPath %>/messages/<%= m.id %>/toggle-read" method="POST">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="adm-btn adm-btn-outline adm-btn-sm">
+                Mark <%= m.is_read ? 'Unread' : 'Read' %>
+              </button>
+            </form>
+            <form action="<%= adminPath %>/messages/<%= m.id %>/delete" method="POST" data-confirm="Delete this message?">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button type="submit" class="adm-btn adm-btn-danger adm-btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+        <% if (!messages.length) { %>
+        <tr><td colspan="6">No contact messages yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include('partials/admin-footer') %>

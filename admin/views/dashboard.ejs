@@ -1,0 +1,77 @@
+<%- include('partials/admin-head', { pageTitle: 'Dashboard | Clinic Admin' }) %>
+<%- include('partials/admin-sidebar') %>
+
+<div class="adm-topbar">
+  <h1>Dashboard</h1>
+  <a href="<%= adminPath %>/appointments/export.csv" class="adm-btn adm-btn-outline">Export Appointments CSV</a>
+</div>
+
+<section class="adm-stats">
+  <div class="stat-card">
+    <div class="stat-num"><%= counts.newAppointments %></div>
+    <div class="stat-label">New Appointment Requests</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num"><%= counts.unreadMessages %></div>
+    <div class="stat-label">Unread Messages</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num"><%= counts.pendingTestimonials %></div>
+    <div class="stat-label">Pending Testimonials</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num"><%= counts.totalServices %></div>
+    <div class="stat-label">Listed Services</div>
+  </div>
+</section>
+
+<div class="adm-grid-2">
+  <section class="adm-card">
+    <h2 style="margin-top:0">Recent Appointments</h2>
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead>
+          <tr><th>Patient</th><th>Phone</th><th>Slot</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <% recentAppointments.forEach(function(a) { %>
+          <tr>
+            <td><%= a.patient_name %></td>
+            <td><%= a.phone %></td>
+            <td><%= a.preferred_datetime %></td>
+            <td><span class="badge badge-<%= a.status %>"><%= a.status %></span></td>
+          </tr>
+          <% }) %>
+          <% if (!recentAppointments.length) { %>
+          <tr><td colspan="4">No appointments yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-bottom:0"><a href="<%= adminPath %>/appointments">Manage all appointments &rarr;</a></p>
+  </section>
+
+  <section class="adm-card">
+    <h2 style="margin-top:0">Recent Security &amp; Audit Activity</h2>
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead>
+          <tr><th>Time</th><th>User</th><th>Action</th><th>IP</th></tr>
+        </thead>
+        <tbody>
+          <% recentAudits.forEach(function(log) { %>
+          <tr>
+            <td><%= log.created_at %></td>
+            <td><%= log.admin_username %></td>
+            <td><%= log.action %></td>
+            <td><%= log.ip_address %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-bottom:0"><a href="<%= adminPath %>/security">Full audit log &amp; 2FA settings &rarr;</a></p>
+  </section>
+</div>
+
+<%- include('partials/admin-footer') %>

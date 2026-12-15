@@ -1,0 +1,43 @@
+{
+  "name": "doctor-clinic-portfolio",
+  "version": "1.0.0",
+  "description": "Reusable, security-hardened Doctor & Clinic portfolio template with separate admin panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node create-admin.js",
+    "seed": "node scripts/seed.js",
+    "backup": "node scripts/backup-db.js",
+    "test": "node scripts/test-suite.js"
+  },
+  "keywords": [
+    "clinic",
+    "doctor",
+    "portfolio",
+    "express",
+    "sqlite",
+    "ejs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "argon2": "0.45.3",
+    "better-sqlite3": "13.2.0",
+    "cookie-parser": "1.4.7",
+    "cors": "2.8.6",
+    "dotenv": "18.0.10",
+    "ejs": "7.0.2",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.6",
+    "express-session": "1.19.0",
+    "express-validator": "7.3.2",
+    "helmet": "9.0.0",
+    "hpp": "0.2.3",
+    "multer": "2.5.0",
+    "otpauth": "9.6.0",
+    "qrcode": "1.5.4"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

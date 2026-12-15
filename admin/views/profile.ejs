@@ -1,0 +1,62 @@
+<%- include('partials/admin-head', { pageTitle: 'Doctor Profile | Clinic Admin' }) %>
+<%- include('partials/admin-sidebar') %>
+
+<div class="adm-topbar">
+  <h1>Manage Doctor Profile</h1>
+</div>
+
+<section class="adm-card">
+  <form action="<%= adminPath %>/profile" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <% if (doctor.photo_path) { %>
+    <img src="<%= doctor.photo_path %>" alt="<%= doctor.name %>" class="thumb-profile">
+    <% } %>
+
+    <div class="adm-form-group">
+      <label for="photo">Doctor Photo (JPG, PNG, or WEBP, max 2 MB)</label>
+      <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" class="adm-input">
+    </div>
+
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="name">Doctor Name *</label>
+        <input type="text" id="name" name="name" class="adm-input" value="<%= doctor.name %>" required maxlength="100">
+      </div>
+      <div class="adm-form-group">
+        <label for="specialization">Specialization *</label>
+        <input type="text" id="specialization" name="specialization" class="adm-input" value="<%= doctor.specialization %>" required maxlength="120">
+      </div>
+    </div>
+
+    <div class="adm-form-group">
+      <label for="tagline">Hero Tagline *</label>
+      <input type="text" id="tagline" name="tagline" class="adm-input" value="<%= doctor.tagline %>" required maxlength="200">
+    </div>
+
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="qualifications">Qualifications *</label>
+        <input type="text" id="qualifications" name="qualifications" class="adm-input" value="<%= doctor.qualifications %>" required maxlength="250">
+      </div>
+      <div class="adm-form-group">
+        <label for="experience_years">Years of Experience *</label>
+        <input type="number" id="experience_years" name="experience_years" class="adm-input" value="<%= doctor.experience_years %>" min="0" max="80" required>
+      </div>
+    </div>
+
+    <div class="adm-form-group">
+      <label for="registration_no">Medical / Dental Registration Number *</label>
+      <input type="text" id="registration_no" name="registration_no" class="adm-input" value="<%= doctor.registration_no %>" required maxlength="80">
+    </div>
+
+    <div class="adm-form-group">
+      <label for="bio">Doctor Biography *</label>
+      <textarea id="bio" name="bio" class="adm-input" rows="5" required maxlength="2500"><%= doctor.bio %></textarea>
+    </div>
+
+    <button type="submit" class="adm-btn adm-btn-primary">Save Doctor Profile</button>
+  </form>
+</section>
+
+<%- include('partials/admin-footer') %>

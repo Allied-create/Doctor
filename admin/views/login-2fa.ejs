@@ -1,0 +1,40 @@
+<%- include('partials/admin-head', { pageTitle: 'Two-Factor Verification' }) %>
+
+<div class="login-shell">
+  <section class="adm-card login-card">
+    <h1 style="margin-top:0">2FA Verification</h1>
+    <p style="color:var(--adm-muted);font-size:0.9rem">
+      Enter the 6-digit code from your Google Authenticator / TOTP app.
+    </p>
+
+    <% if (errorMsg) { %>
+    <div class="adm-alert adm-alert-err" role="alert"><%= errorMsg %></div>
+    <% } %>
+
+    <form action="<%= adminPath %>/login/2fa" method="POST" autocomplete="off">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="adm-form-group">
+        <label for="totp_code">6-Digit Code</label>
+        <input
+          type="text"
+          id="totp_code"
+          name="totp_code"
+          class="adm-input"
+          inputmode="numeric"
+          pattern="\d{6}"
+          maxlength="6"
+          required
+          autofocus
+        >
+      </div>
+      <button type="submit" class="adm-btn adm-btn-primary" style="width:100%">Verify &amp; Enter Panel</button>
+    </form>
+    <p style="margin-top:1rem;font-size:0.85rem">
+      <a href="<%= adminPath %>/login">&larr; Back to login</a>
+    </p>
+  </section>
+</div>
+
+<script src="<%= adminPath %>/assets/admin.js" defer></script>
+</body>
+</html>

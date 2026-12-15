@@ -1,0 +1,95 @@
+<%- include('partials/admin-head', { pageTitle: 'Services | Clinic Admin' }) %>
+<%- include('partials/admin-sidebar') %>
+
+<div class="adm-topbar">
+  <h1>Manage Clinic Services</h1>
+</div>
+
+<section class="adm-card">
+  <h2 style="margin-top:0">Add New Service</h2>
+  <form action="<%= adminPath %>/services/create" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="new_title">Service Title *</label>
+        <input type="text" id="new_title" name="title" class="adm-input" required maxlength="100">
+      </div>
+      <div class="adm-form-group">
+        <label for="new_icon">Icon *</label>
+        <select id="new_icon" name="icon" class="adm-input">
+          <% Object.keys(icons).forEach(function(key) { %>
+          <option value="<%= key %>"><%= icons[key].label %></option>
+          <% }) %>
+        </select>
+      </div>
+    </div>
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="new_fee">Optional Fee (e.g. ₹500)</label>
+        <input type="text" id="new_fee" name="fee" class="adm-input" maxlength="40">
+      </div>
+      <div class="adm-form-group">
+        <label for="new_sort">Sort Order</label>
+        <input type="number" id="new_sort" name="sort_order" class="adm-input" value="0" min="0" max="999">
+      </div>
+    </div>
+    <div class="adm-form-group">
+      <label for="new_desc">Description *</label>
+      <textarea id="new_desc" name="description" class="adm-input" rows="2" required maxlength="500"></textarea>
+    </div>
+    <button type="submit" class="adm-btn adm-btn-primary">Add Service</button>
+  </form>
+</section>
+
+<section class="adm-card">
+  <h2 style="margin-top:0">Existing Services</h2>
+  <% services.forEach(function(s) { %>
+  <div class="adm-card" style="background:#f8fafc">
+    <form action="<%= adminPath %>/services/<%= s.id %>/update" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="adm-grid-2">
+        <div class="adm-form-group">
+          <label>Title</label>
+          <input type="text" name="title" class="adm-input" value="<%= s.title %>" required maxlength="100">
+        </div>
+        <div class="adm-form-group">
+          <label>Icon</label>
+          <select name="icon" class="adm-input">
+            <% Object.keys(icons).forEach(function(key) { %>
+            <option value="<%= key %>" <%= s.icon === key ? 'selected' : '' %>><%= icons[key].label %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+      <div class="adm-grid-2">
+        <div class="adm-form-group">
+          <label>Fee</label>
+          <input type="text" name="fee" class="adm-input" value="<%= s.fee %>" maxlength="40">
+        </div>
+        <div class="adm-form-group">
+          <label>Sort Order &amp; Visibility</label>
+          <div class="inline-actions">
+            <input type="number" name="sort_order" class="adm-input" style="max-width:100px" value="<%= s.sort_order %>" min="0" max="999">
+            <label style="margin:0;font-weight:500">
+              <input type="checkbox" name="is_active" value="1" <%= s.is_active ? 'checked' : '' %>> Active
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="adm-form-group">
+        <label>Description</label>
+        <textarea name="description" class="adm-input" rows="2" required maxlength="500"><%= s.description %></textarea>
+      </div>
+      <div class="inline-actions">
+        <button type="submit" class="adm-btn adm-btn-primary adm-btn-sm">Save Changes</button>
+      </div>
+    </form>
+    <form action="<%= adminPath %>/services/<%= s.id %>/delete" method="POST" data-confirm="Delete this service?" style="margin-top:0.5rem">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button type="submit" class="adm-btn adm-btn-danger adm-btn-sm">Delete Service</button>
+    </form>
+  </div>
+  <% }) %>
+</section>
+
+<%- include('partials/admin-footer') %>

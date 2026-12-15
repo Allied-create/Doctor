@@ -1,0 +1,146 @@
+<%- include('partials/admin-head', { pageTitle: 'Site Settings | Clinic Admin' }) %>
+<%- include('partials/admin-sidebar') %>
+
+<div class="adm-topbar">
+  <h1>Clinic &amp; Site Settings</h1>
+</div>
+
+<section class="adm-card">
+  <form action="<%= adminPath %>/settings" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <h2 style="margin-top:0">Clinic Contact &amp; WhatsApp</h2>
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="clinic_name">Clinic Name *</label>
+        <input type="text" id="clinic_name" name="clinic_name" class="adm-input" value="<%= settings.clinic_name %>" required maxlength="120">
+      </div>
+      <div class="adm-form-group">
+        <label for="phone">Display Phone *</label>
+        <input type="text" id="phone" name="phone" class="adm-input" value="<%= settings.phone %>" required maxlength="30">
+      </div>
+    </div>
+
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="whatsapp_number">WhatsApp Number (digits only: country code + 10 digits, e.g. 918320644059) *</label>
+        <input
+          type="text"
+          id="whatsapp_number"
+          name="whatsapp_number"
+          class="adm-input"
+          value="<%= settings.whatsapp_number %>"
+          pattern="[1-9][0-9]{10,14}"
+          required
+          maxlength="15"
+        >
+      </div>
+      <div class="adm-form-group">
+        <label for="email">Clinic Email</label>
+        <input type="email" id="email" name="email" class="adm-input" value="<%= settings.email %>" maxlength="120">
+      </div>
+    </div>
+
+    <div class="adm-form-group">
+      <label for="address">Street Address *</label>
+      <input type="text" id="address" name="address" class="adm-input" value="<%= settings.address %>" required maxlength="250">
+    </div>
+
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="city">City *</label>
+        <input type="text" id="city" name="city" class="adm-input" value="<%= settings.city %>" required maxlength="80">
+      </div>
+      <div class="adm-form-group">
+        <label for="state">State *</label>
+        <input type="text" id="state" name="state" class="adm-input" value="<%= settings.state %>" required maxlength="80">
+      </div>
+    </div>
+
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="postal_code">Postal Code *</label>
+        <input type="text" id="postal_code" name="postal_code" class="adm-input" value="<%= settings.postal_code %>" required maxlength="20">
+      </div>
+      <div class="adm-form-group">
+        <label for="country">Country Code (ISO 2-letter)</label>
+        <input type="text" id="country" name="country" class="adm-input" value="<%= settings.country %>" maxlength="5">
+      </div>
+    </div>
+
+    <div class="adm-form-group">
+      <label for="map_embed_url">Google Maps Embed URL (https://www.google.com/maps/embed...)</label>
+      <input type="text" id="map_embed_url" name="map_embed_url" class="adm-input" value="<%= settings.map_embed_url %>">
+    </div>
+
+    <h2>Social Links</h2>
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="social_instagram">Instagram URL</label>
+        <input type="url" id="social_instagram" name="social_instagram" class="adm-input" value="<%= settings.social_instagram %>">
+      </div>
+      <div class="adm-form-group">
+        <label for="social_facebook">Facebook URL</label>
+        <input type="url" id="social_facebook" name="social_facebook" class="adm-input" value="<%= settings.social_facebook %>">
+      </div>
+      <div class="adm-form-group">
+        <label for="social_linkedin">LinkedIn URL</label>
+        <input type="url" id="social_linkedin" name="social_linkedin" class="adm-input" value="<%= settings.social_linkedin %>">
+      </div>
+      <div class="adm-form-group">
+        <label for="social_youtube">YouTube URL</label>
+        <input type="url" id="social_youtube" name="social_youtube" class="adm-input" value="<%= settings.social_youtube %>">
+      </div>
+    </div>
+
+    <h2>Theme &amp; SEO</h2>
+    <div class="adm-grid-2">
+      <div class="adm-form-group">
+        <label for="theme_primary">Primary Brand Color</label>
+        <input type="color" id="theme_primary" name="theme_primary" class="adm-input" value="<%= settings.theme_primary %>">
+      </div>
+      <div class="adm-form-group">
+        <label for="theme_accent">Accent Color</label>
+        <input type="color" id="theme_accent" name="theme_accent" class="adm-input" value="<%= settings.theme_accent %>">
+      </div>
+    </div>
+
+    <div class="adm-form-group">
+      <label for="default_theme">Default Public Theme</label>
+      <select id="default_theme" name="default_theme" class="adm-input">
+        <option value="light" <%= settings.default_theme === 'light' ? 'selected' : '' %>>Light</option>
+        <option value="dark" <%= settings.default_theme === 'dark' ? 'selected' : '' %>>Dark</option>
+      </select>
+    </div>
+
+    <div class="adm-form-group">
+      <label for="seo_title">SEO Page Title *</label>
+      <input type="text" id="seo_title" name="seo_title" class="adm-input" value="<%= settings.seo_title %>" required maxlength="140">
+    </div>
+
+    <div class="adm-form-group">
+      <label for="seo_description">SEO Meta Description *</label>
+      <textarea id="seo_description" name="seo_description" class="adm-input" rows="2" required maxlength="300"><%= settings.seo_description %></textarea>
+    </div>
+
+    <div class="adm-form-group">
+      <label for="seo_keywords">SEO Keywords (comma-separated)</label>
+      <input type="text" id="seo_keywords" name="seo_keywords" class="adm-input" value="<%= settings.seo_keywords %>" maxlength="300">
+    </div>
+
+    <h2>Legal &amp; Compliance</h2>
+    <div class="adm-form-group">
+      <label for="medical_disclaimer">Medical Disclaimer *</label>
+      <textarea id="medical_disclaimer" name="medical_disclaimer" class="adm-input" rows="3" required maxlength="1000"><%= settings.medical_disclaimer %></textarea>
+    </div>
+
+    <div class="adm-form-group">
+      <label for="privacy_policy_extra">Additional Privacy Policy Notice (DPDP Act)</label>
+      <textarea id="privacy_policy_extra" name="privacy_policy_extra" class="adm-input" rows="2" maxlength="1500"><%= settings.privacy_policy_extra %></textarea>
+    </div>
+
+    <button type="submit" class="adm-btn adm-btn-primary">Save All Settings</button>
+  </form>
+</section>
+
+<%- include('partials/admin-footer') %>

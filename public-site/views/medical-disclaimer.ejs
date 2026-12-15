@@ -1,0 +1,16 @@
+<%- include('partials/head', { pageTitle: 'Medical Disclaimer | ' + settings.clinic_name }) %>
+<%- include('partials/header') %>
+
+<main class="container section">
+  <article class="card">
+    <span class="section-eyebrow">Clinical Notice</span>
+    <h1>Medical Disclaimer</h1>
+    <p><%= settings.medical_disclaimer %></p>
+    <p>
+      Online appointment requests or WhatsApp messages do not establish a doctor-patient relationship until an in-person or formal clinical consultation takes place. In case of a medical emergency, please visit the nearest hospital emergency department immediately.
+    </p>
+    <p><a href="/" class="btn btn-outline btn-sm">Return Home</a></p>
+  </article>
+</main>
+
+<%- include('partials/footer') %>

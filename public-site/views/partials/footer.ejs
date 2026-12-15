@@ -1,0 +1,71 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <strong><%= settings.clinic_name %></strong>
+        <p>
+          <%= settings.address %>, <%= settings.city %>, <%= settings.state %> <%= settings.postal_code %>
+        </p>
+        <% if (settings.phone) { %>
+        <p>Phone: <a href="tel:<%= settings.phone.replace(/\s+/g, '') %>"><%= settings.phone %></a></p>
+        <% } %>
+        <% if (settings.email) { %>
+        <p>Email: <a href="mailto:<%= settings.email %>"><%= settings.email %></a></p>
+        <% } %>
+      </div>
+
+      <div>
+        <strong>Quick Links</strong>
+        <ul class="footer-links">
+          <li><a href="/#book-appointment">Book Appointment</a></li>
+          <li><a href="/#services">Treatments &amp; Services</a></li>
+          <li><a href="/#timings">Clinic Hours</a></li>
+          <li><a href="/privacy-policy">Privacy Policy</a></li>
+          <li><a href="/medical-disclaimer">Medical Disclaimer</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <strong>Connect</strong>
+        <ul class="footer-links">
+          <li>
+            <a href="<%= genericWhatsappUrl %>" target="_blank" rel="noopener noreferrer">
+              WhatsApp Clinic Desk
+            </a>
+          </li>
+          <% if (settings.social_instagram) { %>
+          <li><a href="<%= settings.social_instagram %>" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <% } %>
+          <% if (settings.social_facebook) { %>
+          <li><a href="<%= settings.social_facebook %>" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <% } %>
+          <% if (settings.social_linkedin) { %>
+          <li><a href="<%= settings.social_linkedin %>" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <% } %>
+          <% if (settings.social_youtube) { %>
+          <li><a href="<%= settings.social_youtube %>" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <% } %>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disclaimer-box">
+      <strong>Medical Disclaimer:</strong> <%= settings.medical_disclaimer %>
+      <p>&copy; <%= new Date().getFullYear() %> <%= settings.clinic_name %>. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<a
+  href="<%= genericWhatsappUrl %>"
+  class="wa-float"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Book on WhatsApp"
+>
+  Book on WhatsApp
+</a>
+
+<script src="/public/js/main.js" defer></script>
+</body>
+</html>

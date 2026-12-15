@@ -1,0 +1,25 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Database & Backups
+db/*.sqlite
+db/*.sqlite-wal
+db/*.sqlite-shm
+backups/*.sqlite
+backups/*.gz
+
+# Runtime Uploads & Logs
+uploads/*
+!uploads/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp

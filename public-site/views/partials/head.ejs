@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="<%= settings.default_theme === 'dark' ? 'dark' : 'light' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' && pageTitle ? pageTitle : settings.seo_title %></title>
+  <meta name="description" content="<%= settings.seo_description %>">
+  <% if (settings.seo_keywords) { %>
+  <meta name="keywords" content="<%= settings.seo_keywords %>">
+  <% } %>
+  <link rel="canonical" href="<%= canonicalUrl %>">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= typeof pageTitle !== 'undefined' && pageTitle ? pageTitle : settings.seo_title %>">
+  <meta property="og:description" content="<%= settings.seo_description %>">
+  <meta property="og:url" content="<%= canonicalUrl %>">
+  <% if (doctor.photo_path) { %>
+  <meta property="og:image" content="<%= doctor.photo_path %>">
+  <% } %>
+
+  <link rel="stylesheet" href="/public/css/styles.css">
+  <link rel="stylesheet" href="/theme.css">
+
+  <% if (typeof schemaJsonLdString !== 'undefined' && schemaJsonLdString) { %>
+  <script type="application/ld+json"><%- schemaJsonLdString %></script>
+  <% } %>
+
+  <% if (typeof captchaConfig !== 'undefined' && captchaConfig.enabled && captchaConfig.provider === 'recaptcha') { %>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <% } else if (typeof captchaConfig !== 'undefined' && captchaConfig.enabled && captchaConfig.provider === 'hcaptcha') { %>
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+  <% } %>
+</head>
+<body>

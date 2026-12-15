@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" width="400" height="460" role="img" aria-label="Dr. Aarav Sharma portrait illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ccfbf1"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="460" rx="24" fill="url(#bg)"/>
+  <circle cx="200" cy="155" r="72" fill="#0f766e" opacity="0.14"/>
+  <circle cx="200" cy="145" r="56" fill="#f3c6a5"/>
+  <path d="M145 130 C150 85, 250 85, 255 130 C245 108, 155 108, 145 130 Z" fill="#1e293b"/>
+  <path d="M105 420 C108 305, 145 255, 200 255 C255 255, 292 305, 295 420 Z" fill="#ffffff"/>
+  <path d="M170 255 L200 320 L230 255" fill="#0f766e"/>
+  <path d="M155 280 C155 340, 245 340, 245 280" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="200" cy="345" r="11" fill="#0284c7"/>
+  <text x="200" y="438" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#0f172a">Dr. Aarav Sharma, MDS</text>
+</svg>

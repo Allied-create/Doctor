@@ -1,0 +1,50 @@
+<%- include('partials/admin-head', { pageTitle: 'Clinic Timings | Clinic Admin' }) %>
+<%- include('partials/admin-sidebar') %>
+
+<div class="adm-topbar">
+  <h1>Clinic Weekly Timings</h1>
+</div>
+
+<section class="adm-card">
+  <p style="color:var(--adm-muted);font-size:0.9rem">
+    Use 24-hour <code>HH:MM</code> format (e.g. <code>09:30</code>, <code>17:00</code>). The public site calculates the live Open / Closed badge from this schedule.
+  </p>
+  <form action="<%= adminPath %>/timings" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="adm-table-wrap">
+      <table class="adm-table">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Closed?</th>
+            <th>Morning Open</th>
+            <th>Morning Close</th>
+            <th>Evening Open</th>
+            <th>Evening Close</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% timings.forEach(function(t) { %>
+          <tr>
+            <td><strong><%= t.day_name %></strong></td>
+            <td>
+              <input type="checkbox" name="closed_<%= t.day_of_week %>" value="1" <%= t.is_closed ? 'checked' : '' %>>
+            </td>
+            <td><input type="text" name="m_open_<%= t.day_of_week %>" class="adm-input" value="<%= t.morning_open %>" placeholder="09:30"></td>
+            <td><input type="text" name="m_close_<%= t.day_of_week %>" class="adm-input" value="<%= t.morning_close %>" placeholder="13:30"></td>
+            <td><input type="text" name="e_open_<%= t.day_of_week %>" class="adm-input" value="<%= t.evening_open %>" placeholder="17:00"></td>
+            <td><input type="text" name="e_close_<%= t.day_of_week %>" class="adm-input" value="<%= t.evening_close %>" placeholder="20:30"></td>
+            <td><input type="text" name="note_<%= t.day_of_week %>" class="adm-input" value="<%= t.note %>" maxlength="80"></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-bottom:0">
+      <button type="submit" class="adm-btn adm-btn-primary">Save Weekly Schedule</button>
+    </p>
+  </form>
+</section>
+
+<%- include('partials/admin-footer') %>
